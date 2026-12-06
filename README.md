@@ -44,6 +44,11 @@ supports animated poster only.
 ![](resources/setup_ap.png)
 
 ### 22.0+piers ###
+- .5
+  * Textures updated
+  * View condition errors fixed
+
+
 - .4
   * Android Distributionlogo implemented
   * Default- / Distributionlogo toggle switch implemented
