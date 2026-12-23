@@ -43,6 +43,7 @@
 	<constant name="dialogbuttons_itemgap">-20</constant>
 	<constant name="list_y_offset">0</constant>
 	<constant name="list_item_height">80</constant>
+	<expression name="ShowSortLine">[Skin.HasSetting(show_breadcrumbs_sort) + !Skin.HasSetting(show_breadcrumbs_countonly) + !String.IsEmpty(Container.SortMethod) + ![Control.IsVisible(506) | Control.IsVisible(507)]]</expression>
 	<expression name="infodialog_active">Window.IsActive(musicinformation) | Window.IsActive(songinformation) | Window.IsActive(movieinformation) | Window.IsActive(addoninformation) | Window.IsActive(pvrguideinfo) | Window.IsActive(pvrrecordinginfo) | Window.IsActive(pictureinfo) | Window.IsVisible(script-embuary-image.xml) | Window.IsVisible(script-embuary-person.xml) | Window.IsVisible(script-embuary-video.xml) | Window.IsVisible(1132)</expression>
 	<expression name="sidebar_visible">ControlGroup(9000).HasFocus | ControlGroup(8000).HasFocus | Control.HasFocus(6130) | Control.HasFocus(6131) | Window.IsActive(videoplaylist)</expression>
 	<expression name="EnableTheme">![VideoPlayer.IsFullscreen | Window.IsActive(fullscreeninfo) | Window.IsActive(slideshow) | Window.IsVisible(visualisation) | Window.IsVisible(1104)] + !Skin.HasSetting(DisableThemes)</expression>
@@ -2330,6 +2331,15 @@
 					<visible>Skin.HasSetting(show_breadcrumbs)</visible>
 					<visible>[Control.IsVisible(50) | Control.IsVisible(54) | Control.IsVisible(55) | Control.IsVisible(505) | Control.IsVisible(506) | Control.IsVisible(507) | [Control.IsVisible(501) + String.IsEqual(Skin.AspectRatio,21:9) + !Control.HasFocus(531)]]</visible>
 					<visible>!Container.Content(addons) + [Window.IsVisible(videos) | Window.IsVisible(music) | Window.IsVisible(pictures) | Window.IsVisible(favouritesbrowser)]</visible>
+					<control type="label">
+						<top>32</top>
+						<width>900</width>
+						<height>30</height>
+						<font>font12</font>
+						<shadowcolor>$VAR[ShadowColorVar]</shadowcolor>
+						<label>$INFO[Container.SortMethod,$LOCALIZE[31591]: ,  ·  ]$INFO[Container.CurrentItem,, / ]$INFO[Container.NumItems]</label>
+						<visible>$EXP[ShowSortLine]</visible>
+					</control>
 					<control type="grouplist">
 						<orientation>horizontal</orientation>
 						<usecontrolcoords>true</usecontrolcoords>
@@ -2347,15 +2357,19 @@
 							<visible>!String.IsEmpty(Container.ShowTitle) + !String.IsEqual(Container.ShowTitle,Container.FolderName)</visible>
 						</control>
 						<control type="label">
-							<label>$INFO[Container.FolderName, / , : ]</label>
-							<include content="BreadcrumbsLabel">
+							<label>$VAR[BreadcrumbsFolderNameVar]</label>
+							<include content="BreadcrumbsLabel" condition="!Skin.HasSetting(show_breadcrumbs_sort)">
 								<param name="textcolor" value="$VAR[SkinColorVar]"/>
+							</include>
+							<include content="BreadcrumbsLabel" condition="Skin.HasSetting(show_breadcrumbs_sort)">
+								<param name="textcolor" value="$VAR[SkinColorVar]"/>
+								<param name="maxwidth" value="1060"/>
 							</include>
 							<visible>![Container.Content() + Window.IsActive(videos)]</visible>
 							<visible>![Window.IsActive(tvchannels) | Window.IsActive(tvtimers) | Window.IsActive(tvrecordings) | Window.IsActive(tvsearch)]</visible>
 						</control>
 						<control type="label">
-							<label>$INFO[Container.PluginCategory,, : ]</label>
+							<label>$VAR[BreadcrumbsPluginCategoryVar]</label>
 							<include>BreadcrumbsLabel</include>
 							<visible>!String.IsEmpty(Container.PluginCategory)</visible>
 						</control>
@@ -2372,6 +2386,7 @@
 						<control type="label">
 							<label>$INFO[Container.CurrentItem, , / ]$INFO[Container.NumItems]</label>
 							<include>BreadcrumbsLabel</include>
+							<visible>!$EXP[ShowSortLine]</visible>
 						</control>
 						<control type="label">
 							<visible>[Control.IsVisible(506) | Control.IsVisible(507)] + !Skin.HasSetting(show_breadcrumbs_countonly)</visible>
@@ -2643,13 +2658,14 @@
 	</include>
 	<include name="BreadcrumbsLabel">
 		<param name="font">font12_bold</param>
+		<param name="maxwidth">900</param>
 		<param name="textcolor">white</param>
 		<definition>
 			<font>$PARAM[font]</font>
 			<textcolor>$PARAM[textcolor]</textcolor>
 			<shadowcolor>$VAR[ShadowColorVar]</shadowcolor>
 			<height>30</height>
-			<width min="1" max="900">auto</width>
+			<width min="1" max="$PARAM[maxwidth]">auto</width>
 		</definition>
 	</include>
 	<include name="ColoredBackgroundImages">
