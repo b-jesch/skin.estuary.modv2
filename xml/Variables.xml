@@ -2384,4 +2384,12 @@
 	<variable name="HeaderYearVar6000"><value condition="Integer.IsGreater(Container(6000).ListItem.Year,0)">$INFO[Container(6000).ListItem.Year, (,)]</value></variable>
 	<variable name="ListYearVar"><value condition="Integer.IsGreater(ListItem.Year,0)">$INFO[ListItem.Year]</value></variable>
 	<variable name="ListYearDashVar"><value condition="Integer.IsGreater(ListItem.Year,0)">$INFO[ListItem.Year,,[COLOR white]  -  ]</value></variable>
+	<variable name="BreadcrumbsFolderNameVar">
+		<value condition="$EXP[ShowSortLine] + String.IsEmpty(Container.PluginCategory)">$INFO[Container.FolderName, / ]</value>
+		<value>$INFO[Container.FolderName, / , : ]</value>
+	</variable>
+	<variable name="BreadcrumbsPluginCategoryVar">
+		<value condition="$EXP[ShowSortLine]">$INFO[Container.PluginCategory]</value>
+		<value>$INFO[Container.PluginCategory,, : ]</value>
+	</variable>
 </includes>
