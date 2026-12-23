@@ -2489,7 +2489,7 @@
 						<label>[B]$INFO[System.Time][/B]</label>
 					</control>
 					<control type="label">
-						<visible>$EXP[ShowSmallClock] + Skin.HasSetting(show_date)</visible>
+						<visible>$EXP[ShowSmallClock] + !Control.IsVisible(507) + Skin.HasSetting(show_date)</visible>
 						<font>font27</font>
 						<shadowcolor>$VAR[ShadowColorVar]</shadowcolor>
 						<top>4</top>
@@ -2499,7 +2499,7 @@
 						<label>$INFO[System.Date]  |</label>
 					</control>
 					<control type="label">
-						<visible>$EXP[ShowSmallClock] + Skin.HasSetting(show_weatherinfo) + Weather.IsFetched + ![String.IsEqual(Weather.FanartCode,na)]</visible>
+						<visible>$EXP[ShowSmallClock] + !Control.IsVisible(507) + Skin.HasSetting(show_weatherinfo) + Weather.IsFetched + ![String.IsEqual(Weather.FanartCode,na)]</visible>
 						<font>font27</font>
 						<shadowcolor>$VAR[ShadowColorVar]</shadowcolor>
 						<top>4</top>
@@ -2509,7 +2509,7 @@
 						<label>$INFO[Window(Weather).Property(Current.Temperature)]$INFO[System.TemperatureUnits]</label>
 					</control>
 					<control type="image">
-						<visible>$EXP[ShowSmallClock] + Skin.HasSetting(show_weatherinfo) + Weather.IsFetched + ![String.IsEqual(Weather.FanartCode,na)]</visible>
+						<visible>$EXP[ShowSmallClock] + !Control.IsVisible(507) + Skin.HasSetting(show_weatherinfo) + Weather.IsFetched + ![String.IsEqual(Weather.FanartCode,na)]</visible>
 						<top>4</top>
 						<width>40</width>
 						<height>40</height>
@@ -2517,7 +2517,7 @@
 						<texture>$INFO[Weather.FanartCode,special://skin/extras/weather/,.png]</texture>
 					</control>
 					<control type="label">
-						<visible>$EXP[ShowSmallClock] + Skin.HasSetting(show_weatherinfo) + Weather.IsFetched + ![String.IsEqual(Weather.FanartCode,na)]</visible>
+						<visible>$EXP[ShowSmallClock] + !Control.IsVisible(507) + Skin.HasSetting(show_weatherinfo) + Weather.IsFetched + ![String.IsEqual(Weather.FanartCode,na)]</visible>
 						<font>font27</font>
 						<shadowcolor>$VAR[ShadowColorVar]</shadowcolor>
 						<top>4</top>
