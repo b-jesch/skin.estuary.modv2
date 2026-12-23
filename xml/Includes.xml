@@ -44,6 +44,7 @@
 	<constant name="list_y_offset">0</constant>
 	<constant name="list_item_height">80</constant>
 	<expression name="infodialog_active">Window.IsActive(musicinformation) | Window.IsActive(songinformation) | Window.IsActive(movieinformation) | Window.IsActive(addoninformation) | Window.IsActive(pvrguideinfo) | Window.IsActive(pvrrecordinginfo) | Window.IsActive(pictureinfo) | Window.IsVisible(script-embuary-image.xml) | Window.IsVisible(script-embuary-person.xml) | Window.IsVisible(script-embuary-video.xml) | Window.IsVisible(1132)</expression>
+	<expression name="ShowSmallClock">Skin.HasSetting(AlwaysShowClock) + !Container.Content(addons) + [Window.IsVisible(videos) | Window.IsVisible(music) | Window.IsVisible(pictures) | Window.IsVisible(favouritesbrowser)] + ![Window.IsVisible(shutdownmenu) + Skin.HasSetting(powermenu_list)]</expression>
 	<expression name="sidebar_visible">ControlGroup(9000).HasFocus | ControlGroup(8000).HasFocus | Control.HasFocus(6130) | Control.HasFocus(6131) | Window.IsActive(videoplaylist)</expression>
 	<expression name="EnableTheme">![VideoPlayer.IsFullscreen | Window.IsActive(fullscreeninfo) | Window.IsActive(slideshow) | Window.IsVisible(visualisation) | Window.IsVisible(1104)] + !Skin.HasSetting(DisableThemes)</expression>
 	<!-- Christmas Time from 1. Advent to 2. Christmas Date, fix end date (26.12.) -->
@@ -2485,6 +2486,54 @@
 						<height>200</height>
 						<width>auto</width>
 						<align>right</align>
+						<label>[B]$INFO[System.Time][/B]</label>
+					</control>
+					<control type="label">
+						<visible>$EXP[ShowSmallClock] + !Control.IsVisible(507) + Skin.HasSetting(show_date)</visible>
+						<font>font27</font>
+						<shadowcolor>$VAR[ShadowColorVar]</shadowcolor>
+						<top>4</top>
+						<height>40</height>
+						<width>auto</width>
+						<aligny>center</aligny>
+						<label>$INFO[System.Date]  |</label>
+					</control>
+					<control type="label">
+						<visible>$EXP[ShowSmallClock] + !Control.IsVisible(507) + Skin.HasSetting(show_weatherinfo) + Weather.IsFetched + ![String.IsEqual(Weather.FanartCode,na)]</visible>
+						<font>font27</font>
+						<shadowcolor>$VAR[ShadowColorVar]</shadowcolor>
+						<top>4</top>
+						<height>40</height>
+						<width>auto</width>
+						<aligny>center</aligny>
+						<label>$INFO[Window(Weather).Property(Current.Temperature)]$INFO[System.TemperatureUnits]</label>
+					</control>
+					<control type="image">
+						<visible>$EXP[ShowSmallClock] + !Control.IsVisible(507) + Skin.HasSetting(show_weatherinfo) + Weather.IsFetched + ![String.IsEqual(Weather.FanartCode,na)]</visible>
+						<top>4</top>
+						<width>40</width>
+						<height>40</height>
+						<aspectratio>keep</aspectratio>
+						<texture>$INFO[Weather.FanartCode,special://skin/extras/weather/,.png]</texture>
+					</control>
+					<control type="label">
+						<visible>$EXP[ShowSmallClock] + !Control.IsVisible(507) + Skin.HasSetting(show_weatherinfo) + Weather.IsFetched + ![String.IsEqual(Weather.FanartCode,na)]</visible>
+						<font>font27</font>
+						<shadowcolor>$VAR[ShadowColorVar]</shadowcolor>
+						<top>4</top>
+						<height>40</height>
+						<width>auto</width>
+						<aligny>center</aligny>
+						<label>|</label>
+					</control>
+					<control type="label">
+						<visible>$EXP[ShowSmallClock]</visible>
+						<font>font27</font>
+						<shadowcolor>$VAR[ShadowColorVar]</shadowcolor>
+						<top>4</top>
+						<height>40</height>
+						<width>auto</width>
+						<aligny>center</aligny>
 						<label>[B]$INFO[System.Time][/B]</label>
 					</control>
 				</control>

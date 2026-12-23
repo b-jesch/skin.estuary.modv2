@@ -92,6 +92,12 @@
 					<selected>Skin.HasSetting(Hide_OSDInfo)</selected>
 					<onclick>Skin.ToggleSetting(Hide_OSDInfo)</onclick>
 				</control>
+				<control type="radiobutton" id="116">
+					<label>$LOCALIZE[31724]</label>
+					<include>DefaultSettingButton</include>
+					<selected>Skin.HasSetting(AlwaysShowClock)</selected>
+					<onclick>Skin.ToggleSetting(AlwaysShowClock)</onclick>
+				</control>
 				<control type="label" id="900012">
 					<textoffsetx>45</textoffsetx>
 					<top>0</top>
