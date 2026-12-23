@@ -1223,6 +1223,13 @@
 					<selected>Skin.HasSetting(show_breadcrumbs_countonly)</selected>
 					<visible>Skin.HasSetting(show_breadcrumbs)</visible>
 				</control>
+				<control type="radiobutton" id="7181">
+					<label>  ∟$LOCALIZE[31725]</label>
+					<include>DefaultSettingButton</include>
+					<onclick>Skin.ToggleSetting(show_breadcrumbs_sort)</onclick>
+					<selected>Skin.HasSetting(show_breadcrumbs_sort)</selected>
+					<visible>Skin.HasSetting(show_breadcrumbs) + !Skin.HasSetting(show_breadcrumbs_countonly)</visible>
+				</control>
 				<control type="label" id="30018">
 					<textoffsetx>45</textoffsetx>
 					<top>0</top>
