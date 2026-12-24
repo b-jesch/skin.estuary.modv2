@@ -1092,6 +1092,9 @@
 		<value condition="!String.IsEmpty(Skin.String(UserRatingStringColor))">$INFO[Skin.String(UserRatingStringColor)]</value>
 		<value>white</value>
 	</variable>
+	<variable name="MediaFlagsMoviesSetPathVar">
+		<value condition="String.IsEqual(Container.ListItem.DBtype,set)">$INFO[Container.ListItem.FolderPath]</value>
+	</variable>
 	<variable name="MediaFlagsColorVar">
 		<value condition="!String.IsEmpty(Skin.String(MediaFlagsColor))">$INFO[Skin.String(MediaFlagsColor)]</value>
 		<value>FFFFFFFF</value>

@@ -896,7 +896,7 @@
 						<bordersize>1</bordersize>
 					</control>
 				</itemlayout>
-				<content sortby="year" sortorder="ascending">$INFO[$PARAM[infolabel_prefix]ListItem.FolderPath]</content>
+				<content sortby="year" sortorder="ascending">$VAR[MediaFlagsMoviesSetPathVar]</content>
 			</control>
 			<control type="list" id="56000">
 				<orientation>horizontal</orientation>
@@ -941,7 +941,7 @@
 						<bordersize>1</bordersize>
 					</control>
 				</itemlayout>
-				<content sortby="year" sortorder="ascending">$INFO[$PARAM[infolabel_prefix]ListItem.FolderPath]</content>
+				<content sortby="year" sortorder="ascending">$VAR[MediaFlagsMoviesSetPathVar]</content>
 			</control>
 			<control type="grouplist">
 				<orientation>horizontal</orientation>
