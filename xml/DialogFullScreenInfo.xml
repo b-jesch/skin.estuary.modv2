@@ -251,7 +251,7 @@
 						<param name="texture" value="$INFO[VideoPlayer.VideoAspect,flags/aspectratio/,.png]" />
 						<param name="fallback" value="flags/aspectratio/fallback.png" />
 						<param name="width" value="86" />
-						<param name="visible" value="!String.IsEmpty(VideoPlayer.VideoAspect)<" />
+						<param name="visible" value="!String.IsEmpty(VideoPlayer.VideoAspect)" />
 					</include>
 					<include content="MediaFlag">
 						<param name="texture" value="$VAR[VideoPlayerAudioCodecFlagVar]" />
@@ -263,7 +263,7 @@
 						<param name="texture" value="$INFO[VideoPlayer.AudioChannels,flags/audiochannel/,.png]" />
 						<param name="fallback" value="flags/audiochannel/fallback.png" />
 						<param name="width" value="104" />
-						<param name="visible" value="!String.IsEmpty(VideoPlayer.AudioChannels)<" />
+						<param name="visible" value="!String.IsEmpty(VideoPlayer.AudioChannels)" />
 					</include>
 					<include content="MediaFlag">
 						<param name="width" value="5" />
